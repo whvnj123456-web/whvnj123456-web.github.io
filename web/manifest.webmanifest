@@ -1,0 +1,15 @@
+{
+  "name": "게임 쿠폰함",
+  "short_name": "쿠폰함",
+  "description": "게임사 공식 포럼에서 자동으로 모은 지금 쓸 수 있는 게임 쿠폰",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#4338ca",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

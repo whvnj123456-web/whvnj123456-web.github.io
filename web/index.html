@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>게임 쿠폰함</title>
+<meta name="description" content="게임사 공식 포럼에서 자동으로 모은 지금 쓸 수 있는 게임 쿠폰">
+<meta name="theme-color" content="#4338ca">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="머리">
+  <div class="머리-안">
+    <h1>게임 쿠폰함</h1>
+    <p class="갱신" id="갱신">불러오는 중…</p>
+  </div>
+  <div class="도구줄">
+    <input id="찾기" type="search" placeholder="게임 이름이나 쿠폰 찾기" autocomplete="off">
+    <div class="탭" role="tablist">
+      <button role="tab" id="탭-전체" class="켜짐" aria-selected="true">전체</button>
+      <button role="tab" id="탭-내게임" aria-selected="false">★ 내 게임</button>
+    </div>
+  </div>
+</header>
+
+<main id="목록" aria-live="polite"></main>
+
+<details class="빈게임" id="빈게임" hidden>
+  <summary id="빈게임-제목"></summary>
+  <ul id="빈게임-목록"></ul>
+</details>
+
+<footer class="바닥">
+  <p>게임사와 관계없는 <b>비공식</b> 모음입니다. 쿠폰은 각 게임사 <b>공식 포럼 글</b>에서 자동으로 가져오며,
+  원문에 그대로 있는 코드만 올립니다. 정확한 보상과 기간은 공식 글에서 확인하세요.</p>
+  <p id="출처수"></p>
+</footer>
+
+<div class="알림" id="알림" role="status" aria-live="assertive"></div>
+<script src="app.js"></script>
+</body>
+</html>
