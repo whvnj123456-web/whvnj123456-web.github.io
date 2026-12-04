@@ -4,6 +4,7 @@
 한 번 돌 때 요청 사이에 쉬어서 서버에 부담을 주지 않는다.
 """
 import json
+import os
 import time
 import urllib.request
 
@@ -42,8 +43,26 @@ def _받기(주소):
     return 자료
 
 
+고정목록경로 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "넷마블_게임목록.json")
+
+
 def 게임목록():
-    """[{게임코드, 포럼, 이름}] — 공식 포럼을 쓰는 게임만."""
+    """[{게임코드, 포럼, 이름}] — 한국에서 본 고정 목록.
+
+    넷마블은 요청한 나라에 따라 다른 목록을 준다. 자동 실행은 미국 서버(GitHub)에서 돌아서
+    한국 전용 게임이 빠지고 영어판이 섞였다(2026-12-04 확인). 그래서 한국에서 받은 목록을
+    파일로 고정해 쓴다. 새 게임을 넣으려면 `게임목록갱신.bat` 을 한국에서 돌린다.
+    """
+    try:
+        with open(고정목록경로, encoding="utf-8") as 파일:
+            고정 = json.load(파일).get("게임") or []
+    except (OSError, ValueError):
+        고정 = []
+    return 고정 or 게임목록_받기()
+
+
+def 게임목록_받기():
+    """[{게임코드, 포럼, 이름}] — 지금 이 컴퓨터에서 본 목록(공식 포럼을 쓰는 게임만)."""
     자료 = _받기(f"{API}/list?languageCd=ko_KR")
     나온 = []
     for 게임 in 자료.get("gameList", []):
