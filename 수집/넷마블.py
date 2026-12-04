@@ -15,13 +15,31 @@ _머리 = {
     "Accept": "application/json",
 }
 쉼 = 0.4  # 초. 요청 사이 간격
+기다림 = 10  # 초. 응답이 없으면 포기
+연속실패_한도 = 5  # 연달아 이만큼 실패하면 서버가 막힌 것으로 보고 멈춘다
+
+
+class 서버막힘(Exception):
+    pass
+
+
+_연속실패 = 0
 
 
 def _받기(주소):
+    global _연속실패
+    if _연속실패 >= 연속실패_한도:
+        raise 서버막힘(f"연달아 {_연속실패}번 실패 — 포럼이 응답하지 않습니다")
     time.sleep(쉼)
     요청 = urllib.request.Request(주소, headers=_머리)
-    with urllib.request.urlopen(요청, timeout=20) as 응답:
-        return json.loads(응답.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(요청, timeout=기다림) as 응답:
+            자료 = json.loads(응답.read().decode("utf-8"))
+    except Exception:
+        _연속실패 += 1
+        raise
+    _연속실패 = 0
+    return 자료
 
 
 def 게임목록():

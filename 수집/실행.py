@@ -17,6 +17,14 @@ _쿠폰글 = re.compile(r"쿠폰|리딤|교환\s*코드|기프트\s*코드|coupo
 기간모를때_유지일수 = 14  # [임의] 기간이 어디에도 없는 쿠폰은 글 날짜로부터 14일만 보여 준다
 
 
+class _바로찍는기록(list):
+    """적는 즉시 화면에도 찍는다. 자동 실행 기록에서 어디까지 왔는지 보이게."""
+
+    def append(self, 줄):
+        print(줄, flush=True)
+        super().append(줄)
+
+
 def _시각(밀리초):
     try:
         return datetime.fromtimestamp(int(밀리초) / 1000, 한국시간)
@@ -96,12 +104,14 @@ def 수집(지금=None):
     지금 = 지금 or datetime.now(한국시간)
     이전 = _이전자료()
     처음본 = {(쿠폰["게임"], 쿠폰["코드"]): 쿠폰.get("처음본시각") for 쿠폰 in 이전.get("쿠폰", [])}
-    기록 = []
+    기록 = _바로찍는기록()
     게임들, 쿠폰들, 버린것, 실패 = [], [], [], []
     읽은글합 = 0
     for 게임 in 넷마블.게임목록():
         try:
             정보, 통과, 버림, 읽은글 = 게임하나(게임, 지금, 기록)
+        except 넷마블.서버막힘:
+            raise  # 포럼 전체가 응답하지 않으면 지난 자료를 덮어쓰지 않고 멈춘다
         except Exception as 오류:  # 한 게임이 실패해도 나머지는 돈다
             실패.append(게임["게임코드"])
             기록.append(f"  {게임['이름']}: 못 읽음 ({type(오류).__name__}: {오류})")
@@ -153,14 +163,13 @@ def 주():
         sys.stdout.reconfigure(encoding="utf-8")
     except AttributeError:
         pass
-    print("게임 쿠폰 수집을 시작합니다 (넷마블 공식 포럼)")
+    print("게임 쿠폰 수집을 시작합니다 (넷마블 공식 포럼)", flush=True)
     try:
         자료, 기록 = 수집()
     except Exception as 오류:
-        print(f"수집 실패 — 게임 목록을 못 받았습니다: {오류}")
+        print(f"수집 실패 — {type(오류).__name__}: {오류}")
         print("지난번 자료는 그대로 둡니다.")
         return 1
-    print("\n".join(기록))
     if 자료["요약"]["게임수"] == 0:
         print("게임을 하나도 못 읽었습니다. 지난번 자료는 그대로 둡니다.")
         return 1

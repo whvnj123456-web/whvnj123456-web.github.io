@@ -27,8 +27,12 @@ jobs:
       - name: 시험
         run: python -m unittest discover -s tests
       - name: 수집
-        run: python collect.py
+        id: collect
+        run: python -u collect.py
+        timeout-minutes: 15
+        continue-on-error: true  # 수집이 실패해도 마지막 자료로 홈페이지는 계속 연다
       - name: 쿠폰이 바뀌었을 때만 저장
+        if: steps.collect.outcome == 'success'
         run: |
           if python 도구/의미있게바뀜.py; then
             git config user.name "coupon-bot"
