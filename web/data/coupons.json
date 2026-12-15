@@ -1,10 +1,10 @@
 {
- "갱신시각": "2026-12-12T08:41:29+09:00",
+ "갱신시각": "2026-12-15T21:04:32+09:00",
  "요약": {
   "게임수": 21,
-  "읽은글": 90,
+  "읽은글": 91,
   "쿠폰수": 33,
-  "버린수": 110,
+  "버린수": 109,
   "못읽은게임": []
  },
  "게임": [
@@ -138,6 +138,16 @@
  "쿠폰": [
   {
    "게임": "kofafk",
+   "코드": "2026LASTMONTH",
+   "보상": "",
+   "기간": "",
+   "만료": null,
+   "출처": "https://forum.netmarble.com/kofafk/view/67/21559",
+   "글제목": "[12/14] KOF AFK Special Coupon is Here!",
+   "처음본시각": "2026-12-15T21:04:32+09:00"
+  },
+  {
+   "게임": "kofafk",
    "코드": "HELLODEC07",
    "보상": "",
    "기간": "",
@@ -145,16 +155,6 @@
    "출처": "https://forum.netmarble.com/kofafk/view/67/21487",
    "글제목": "[12/7] KOF AFK Special Coupon is Here!",
    "처음본시각": "2026-12-09T03:41:17+09:00"
-  },
-  {
-   "게임": "kofafk",
-   "코드": "WINTER11COMING",
-   "보상": "",
-   "기간": "",
-   "만료": null,
-   "출처": "https://forum.netmarble.com/kofafk/view/67/21450",
-   "글제목": "11월 5차 킹오파 AFK 특별 쿠폰 공개!",
-   "처음본시각": "2026-12-04T12:24:58+09:00"
   },
   {
    "게임": "nanakr",
@@ -476,16 +476,6 @@
    "만료": null,
    "출처": "https://forum.netmarble.com/SevenKnightsidle/view/120/162091",
    "글제목": "SKIA 3rd Anniversary Surprise Coupon #3",
-   "이유": "기간을 못 읽었고 글이 14일 넘음"
-  },
-  {
-   "게임": "skiagb",
-   "코드": "SKI3RDYEARS2",
-   "보상": "",
-   "기간": "",
-   "만료": null,
-   "출처": "https://forum.netmarble.com/SevenKnightsidle/view/120/162071",
-   "글제목": "SKIA 3rd Anniversary Surprise Coupon #2",
    "이유": "기간을 못 읽었고 글이 14일 넘음"
   },
   {
